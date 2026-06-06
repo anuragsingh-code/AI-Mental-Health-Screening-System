@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mental Health Screening System</title>
+</head>
+
+<body>
+
+    <h1>AI-Powered Mental Health Screening System</h1>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            rows="10"
+            cols="60"
+            placeholder="Enter your thoughts here..."
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Analyze
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+        <h2>Prediction: {{ prediction }}</h2>
+
+        <p>
+            This tool is for educational purposes only and is not a substitute for professional diagnosis.
+        </p>
+
+    {% endif %}
+
+</body>
+</html>
