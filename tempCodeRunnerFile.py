@@ -19,6 +19,7 @@ with open("models/label_encoder.pkl", "rb") as f:
 @app.route("/", methods=["GET", "POST"])
 def home():
     prediction = None
+    confidence = None
 
     if request.method == "POST":
         text = request.form["text"]
@@ -29,8 +30,13 @@ def home():
 
         prediction = label_encoder.inverse_transform(pred)[0]
 
+        probabilities = model.predict_proba(text_vectorized)
+
+        confidence = round(max(probabilities[0]) * 100, 2)
+
     return render_template("index.html",
-                           prediction=prediction)
+                       prediction=prediction,
+                       confidence=confidence)
 
 
 if __name__ == "__main__":
